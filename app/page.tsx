@@ -405,6 +405,24 @@ export default function Home() {
         </motion.div>
       </section>
 
+      <section aria-label="Stats" className="border-t border-zinc-900 bg-zinc-950/60">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden px-5 py-10 sm:px-8 lg:grid-cols-4">
+          {content.stats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              variants={revealItem}
+              initial={prefersReducedMotion ? false : "hidden"}
+              whileInView={prefersReducedMotion ? undefined : "visible"}
+              viewport={{ once: true, amount: 0.4 }}
+              className="px-2 py-3 text-center sm:px-4"
+            >
+              <p className="text-3xl font-bold tracking-tight text-cyan-300 sm:text-4xl">{stat.value}</p>
+              <p className="mt-1 text-xs text-zinc-500 sm:text-sm">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
       <section id="focus" className="scroll-mt-24 border-t border-zinc-900 bg-zinc-950/40">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
           <motion.div
@@ -496,12 +514,20 @@ export default function Home() {
                   className="card-glow group relative isolate flex min-h-[19rem] flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#18181b] p-5 transition-colors hover:border-zinc-700 motion-safe:transition-transform motion-safe:hover:-translate-y-1"
                 >
                   {project.image ? (
-                    <div
-                      role="img"
-                      aria-label={project.name}
-                      className="mb-5 flex h-24 items-center justify-center rounded-xl border border-zinc-700/70 bg-cover bg-center"
-                      style={{ backgroundImage: `url("${project.image}")` }}
-                    />
+                    <div className="relative mb-5 overflow-hidden rounded-xl border border-zinc-700/70">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.image}
+                        alt={`${project.name} preview`}
+                        loading="lazy"
+                        className="aspect-[8/5] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                      />
+                      {project.stat ? (
+                        <span className="absolute bottom-3 start-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-cyan-300 backdrop-blur">
+                          {project.stat}
+                        </span>
+                      ) : null}
+                    </div>
                   ) : (
                     <div className="mb-5 flex h-24 items-center justify-center rounded-xl border border-cyan-400/10 bg-gradient-to-br from-cyan-400/[0.08] via-zinc-900/70 to-zinc-900/80">
                       <div className="flex size-11 items-center justify-center rounded-xl border border-cyan-300/10 bg-zinc-950/70 text-cyan-300">
@@ -570,8 +596,24 @@ export default function Home() {
                 key={business.name}
                 variants={revealItem}
                 onPointerMove={trackCardPointer}
-                className="card-glow relative isolate flex flex-col justify-between gap-7 overflow-hidden rounded-2xl border border-zinc-800 bg-[#18181b] p-6 transition-colors hover:border-zinc-700 motion-safe:transition-transform motion-safe:hover:-translate-y-1 sm:flex-row sm:items-end sm:p-7"
+                className="card-glow group relative isolate flex flex-col justify-between gap-7 overflow-hidden rounded-2xl border border-zinc-800 bg-[#18181b] p-6 transition-colors hover:border-zinc-700 motion-safe:transition-transform motion-safe:hover:-translate-y-1 sm:p-7"
               >
+                {business.image ? (
+                  <div className="relative overflow-hidden rounded-xl border border-zinc-700/70">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={business.image}
+                      alt={`${business.name} preview`}
+                      loading="lazy"
+                      className="aspect-[8/5] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                    />
+                    {business.stat ? (
+                      <span className="absolute bottom-3 start-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-cyan-300 backdrop-blur">
+                        {business.stat}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div>
                   <div className="mb-5 flex size-11 items-center justify-center rounded-xl border border-cyan-400/10 bg-cyan-400/[0.07] text-cyan-400">
                     <Wrench size={19} strokeWidth={1.7} aria-hidden="true" />

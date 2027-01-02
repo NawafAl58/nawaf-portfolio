@@ -9,12 +9,15 @@ type Project = {
   image?: string;
   highlightStatus?: boolean;
   url?: string;
+  stat?: string;
 };
 
 type Business = {
   name: string;
   description: string;
   url: string;
+  image?: string;
+  stat?: string;
 };
 
 export const CONTACT_LINKS = {
@@ -35,6 +38,8 @@ const projectData: Record<Language, Project[]> = {
       icon: "diagnostics",
       highlightStatus: true,
       url: "https://arabobd.com",
+      image: "/projects/arabobd.svg",
+      stat: "532 fault codes",
     },
     {
       name: "ZATCA E-Invoice Scanner",
@@ -44,6 +49,8 @@ const projectData: Record<Language, Project[]> = {
       status: "Live",
       icon: "shield",
       url: "https://tax-c.vercel.app/",
+      image: "/projects/zatca.svg",
+      stat: "ZATCA invoice checks",
     },
   ],
   ar: [
@@ -56,6 +63,8 @@ const projectData: Record<Language, Project[]> = {
       icon: "diagnostics",
       highlightStatus: true,
       url: "https://arabobd.com",
+      image: "/projects/arabobd.svg",
+      stat: "532 كود عطل",
     },
     {
       name: "ماسح الفواتير الإلكترونية ZATCA",
@@ -65,6 +74,8 @@ const projectData: Record<Language, Project[]> = {
       status: "حي الآن",
       icon: "shield",
       url: "https://tax-c.vercel.app/",
+      image: "/projects/zatca.svg",
+      stat: "فحص فواتير ZATCA",
     },
   ],
 };
@@ -76,11 +87,15 @@ const businessData = {
       description:
         "Registered Jeddah PC repair and custom gaming PC building service. Handled around 80 gaming PCs; currently paused for new customers while focusing on digital products.",
       url: "https://volttech.online",
+      image: "/projects/volttech.svg",
+      stat: "~80 gaming PCs",
     },
     {
       name: "L3eeb",
       description: "Digital gaming store on RMZ with real customer sales, built and run end to end: products, payments, and delivery.",
       url: "https://L3eeb.rmz.gg",
+      image: "/projects/l3eeb.svg",
+      stat: "Real sales",
     },
   ] satisfies Business[],
   ar: [
@@ -88,11 +103,15 @@ const businessData = {
       name: "VoltTech",
       description: "خدمة مسجلة في جدة لصيانة وتجميع حواسيب القيمنق، تعاملت مع حوالي 80 جهاز قيمنق. متوقفة حاليًا عن استقبال عملاء جدد مع التركيز على المنتجات الرقمية.",
       url: "https://volttech.online",
+      image: "/projects/volttech.svg",
+      stat: "~80 جهاز قيمنق",
     },
     {
       name: "L3eeb",
       description: "متجر قيمنق رقمي على منصة رمز بمبيعات حقيقية، بنيته وأديره بالكامل: المنتجات والدفع والتسليم.",
       url: "https://L3eeb.rmz.gg",
+      image: "/projects/l3eeb.svg",
+      stat: "مبيعات حقيقية",
     },
   ] satisfies Business[],
 };
@@ -137,6 +156,12 @@ export const siteContent = {
       ],
       title: "Live terminal",
     },
+    stats: [
+      { value: "532", label: "fault codes documented" },
+      { value: "~80", label: "gaming PCs handled" },
+      { value: "4", label: "live products in market" },
+      { value: "AR-first", label: "built for Saudi users" },
+    ],
     focus: {
       eyebrow: "What I do",
       title: "Areas of focus",
@@ -232,6 +257,12 @@ export const siteContent = {
       ],
       title: "سطر الأوامر",
     },
+    stats: [
+      { value: "532", label: "كود عطل موثق" },
+      { value: "~80", label: "جهاز قيمنق تعاملت معه" },
+      { value: "4", label: "منتجات حية في السوق" },
+      { value: "عربي أولًا", label: "مبني للمستخدم السعودي" },
+    ],
     focus: {
       eyebrow: "ما أعمل عليه",
       title: "مجالات التركيز",
