@@ -8,6 +8,7 @@ type Project = {
   icon: string;
   image?: string;
   highlightStatus?: boolean;
+  url?: string;
 };
 
 type Business = {
@@ -26,88 +27,44 @@ export const CONTACT_LINKS = {
 const projectData: Record<Language, Project[]> = {
   en: [
     {
-      name: "Taghtiya (تَغطية)",
+      name: "ArabOBD",
       description:
-        "A seasonal and temporary retail staffing platform connecting supervisors with candidates across malls in Saudi Arabia.",
-      stack: ["Next.js", "Supabase", "Tailwind"],
-      status: "Prototype",
-      icon: "blocks",
-    },
-    {
-      name: "Tashleehak (تشليحك)",
-      description:
-        "A marketplace connecting car owners in Jeddah with salvage yards and workshops for spare parts.",
-      stack: ["Next.js", "Supabase"],
-      status: "Prototype",
-      icon: "wrench",
-    },
-    {
-      name: "AlphaPulse",
-      description:
-        "A Python-based stock screener web app covering Saudi (Tadawul) and US stock markets.",
-      stack: ["Python", "Web App"],
-      status: "Project",
-      icon: "code",
+        "Live Arabic-first OBD2 fault-code guide covering 532 codes with symptoms, severity, Saudi repair costs, and mechanic guidance. Growing organic search traffic, monetized with affiliate recommendations.",
+      stack: ["Next.js", "Programmatic SEO", "Arabic UX"],
+      status: "Live",
+      icon: "diagnostics",
+      highlightStatus: true,
+      url: "https://arabobd.com",
     },
     {
       name: "ZATCA E-Invoice Scanner",
       description:
-        "A web tool for parsing and validating Saudi e-invoicing TLV QR codes.",
+        "A live web tool for parsing and validating Saudi e-invoicing TLV QR codes.",
       stack: ["Next.js", "Tailwind", "QR/TLV"],
-      status: "Project",
+      status: "Live",
       icon: "shield",
-    },
-    {
-      name: "Arabic OBD2 Code Directory",
-      description:
-        "A fast, searchable Arabic directory explaining OBD2 fault codes, symptoms, severity, and likely causes.",
-      stack: ["Next.js", "Programmatic SEO"],
-      status: "Coming Soon",
-      icon: "diagnostics",
-      highlightStatus: true,
+      url: "https://tax-c.vercel.app/",
     },
   ],
   ar: [
     {
-      name: "تَغطية (Taghtiya)",
+      name: "ArabOBD",
       description:
-        "منصة للتوظيف الموسمي والمؤقت في قطاع التجزئة، تربط المشرفين بالمرشحين في مراكز التسوق بالمملكة.",
-      stack: ["Next.js", "Supabase", "Tailwind"],
-      status: "نموذج أولي",
-      icon: "blocks",
-    },
-    {
-      name: "تشليحك (Tashleehak)",
-      description:
-        "سوق يربط ملاك السيارات في جدة بتشاليح وورش السيارات للعثور على قطع الغيار.",
-      stack: ["Next.js", "Supabase"],
-      status: "نموذج أولي",
-      icon: "wrench",
-    },
-    {
-      name: "AlphaPulse",
-      description:
-        "تطبيق ويب لفحص الأسهم مبني باستخدام Python ويغطي السوق السعودي (تداول) والأسواق الأمريكية.",
-      stack: ["Python", "تطبيق ويب"],
-      status: "مشروع",
-      icon: "code",
+        "دليل عربي حي لأكواد أعطال OBD2 يغطي 532 كودًا مع الأعراض والخطورة وتكلفة الإصلاح في السعودية وإرشادات للتعامل مع الميكانيكي. زيارات بحث عضوية متنامية ودخل من روابط تسويقية.",
+      stack: ["Next.js", "SEO برمجي", "تجربة عربية"],
+      status: "حي الآن",
+      icon: "diagnostics",
+      highlightStatus: true,
+      url: "https://arabobd.com",
     },
     {
       name: "ماسح الفواتير الإلكترونية ZATCA",
       description:
-        "أداة ويب لتحليل رموز QR وفك ترميز TLV والتحقق من بيانات الفوترة الإلكترونية السعودية.",
+        "أداة ويب حية لتحليل رموز QR وفك ترميز TLV والتحقق من بيانات الفوترة الإلكترونية السعودية.",
       stack: ["Next.js", "Tailwind", "QR/TLV"],
-      status: "مشروع",
+      status: "حي الآن",
       icon: "shield",
-    },
-    {
-      name: "دليل رموز أعطال OBD2 العربي",
-      description:
-        "دليل عربي سريع وقابل للبحث يشرح رموز أعطال OBD2 وأعراضها وخطورتها وأسبابها المحتملة.",
-      stack: ["Next.js", "SEO برمجي"],
-      status: "قريباً",
-      icon: "diagnostics",
-      highlightStatus: true,
+      url: "https://tax-c.vercel.app/",
     },
   ],
 };
@@ -117,24 +74,24 @@ const businessData = {
     {
       name: "VoltTech",
       description:
-        "A home-based PC maintenance, repair, and custom gaming PC building service in Jeddah.",
+        "Registered Jeddah PC repair and custom gaming PC building service. Handled around 80 gaming PCs; currently paused for new customers while focusing on digital products.",
       url: "https://volttech.online",
     },
     {
       name: "L3eeb",
-      description: "An online digital storefront selling video games and gaming products.",
+      description: "Digital gaming store on RMZ with real customer sales, built and run end to end: products, payments, and delivery.",
       url: "https://L3eeb.rmz.gg",
     },
   ] satisfies Business[],
   ar: [
     {
       name: "VoltTech",
-      description: "خدمة منزلية في جدة لصيانة وإصلاح أجهزة الكمبيوتر وتجميع حواسيب ألعاب مخصصة.",
+      description: "خدمة مسجلة في جدة لصيانة وتجميع حواسيب القيمنق، تعاملت مع حوالي 80 جهاز قيمنق. متوقفة حاليًا عن استقبال عملاء جدد مع التركيز على المنتجات الرقمية.",
       url: "https://volttech.online",
     },
     {
       name: "L3eeb",
-      description: "متجر رقمي عبر الإنترنت لبيع ألعاب الفيديو ومنتجات الألعاب.",
+      description: "متجر قيمنق رقمي على منصة رمز بمبيعات حقيقية، بنيته وأديره بالكامل: المنتجات والدفع والتسليم.",
       url: "https://L3eeb.rmz.gg",
     },
   ] satisfies Business[],
@@ -158,7 +115,7 @@ export const siteContent = {
       location: "Jeddah, Saudi Arabia",
       name: "Nawaf Ahmed Mohammed Alnazawi",
       tagline:
-        "Bridging web development and automation with PC hardware engineering and automotive diagnostics.",
+        "IT student and builder of Arabic-first products, bridging web development and automation with PC hardware engineering and automotive diagnostics.",
       rotatingRoles: [
         "Web Development & Automation",
         "PC Hardware Engineering",
@@ -213,12 +170,12 @@ export const siteContent = {
       eyebrow: "Selected work",
       title: "Projects & apps",
       description:
-        "A mix of tools and platforms built to solve focused problems across commerce, finance, and automotive tech.",
+        "Live products I built and run, focused on Arabic-first tools for Saudi users.",
       items: projectData.en,
     },
     businesses: {
       eyebrow: "Beyond the screen",
-      title: "Active businesses",
+      title: "Businesses",
       description:
         "Independent ventures providing hands-on service and digital products.",
       visit: "Visit website",
@@ -226,9 +183,9 @@ export const siteContent = {
     },
     contact: {
       eyebrow: "Say hello",
-      title: "Have a project in mind?",
+      title: "Open to training and IT opportunities",
       description:
-        "I’m open to conversations about technology, practical ideas, and opportunities to build something useful.",
+        "I am preparing for coop training and IT roles after graduation. Reach me on WhatsApp or email about training, technology, or building something useful.",
       whatsapp: "WhatsApp",
       email: "Email me",
       copyEmail: "Copy email",
@@ -253,7 +210,7 @@ export const siteContent = {
       location: "جدة، المملكة العربية السعودية",
       name: "نواف أحمد محمد النزاوي",
       tagline:
-        "أجمع بين تطوير الويب والأتمتة وهندسة أجهزة الكمبيوتر وتشخيص أعطال السيارات.",
+        "طالب تقنية معلومات وأبني منتجات عربية أولًا، وأجمع بين تطوير الويب والأتمتة وهندسة أجهزة الكمبيوتر وتشخيص أعطال السيارات.",
       rotatingRoles: [
         "تطوير الويب والأتمتة",
         "صيانة وتجميع أجهزة الـ PC",
@@ -305,21 +262,21 @@ export const siteContent = {
       eyebrow: "أعمال مختارة",
       title: "المشاريع والتطبيقات",
       description:
-        "مجموعة من الأدوات والمنصات لحل تحديات محددة في التجارة والتمويل وتقنيات السيارات.",
+        "منتجات حية بنيتها وأديرها، تركز على أدوات عربية أولًا للمستخدم السعودي.",
       items: projectData.ar,
     },
     businesses: {
       eyebrow: "أعمال خارج الشاشة",
-      title: "الأعمال النشطة",
+      title: "الأعمال",
       description: "مشاريع مستقلة تقدم خدمات عملية ومنتجات رقمية.",
       visit: "زيارة الموقع",
       items: businessData.ar,
     },
     contact: {
       eyebrow: "أهلاً بك",
-      title: "هل لديك فكرة لمشروع؟",
+      title: "متاح لفرص التدريب وتقنية المعلومات",
       description:
-        "يسعدني الحديث عن التقنية والأفكار العملية والفرص لبناء شيء مفيد.",
+        "أستعد للتدريب التعاوني وفرص تقنية المعلومات بعد التخرج. تواصل معي واتساب أو بريدًا بخصوص التدريب أو التقنية أو بناء شيء مفيد.",
       whatsapp: "واتساب",
       email: "راسلني",
       copyEmail: "نسخ البريد",

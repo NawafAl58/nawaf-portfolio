@@ -21,6 +21,7 @@ const baseUrl = "https://nawafalnazawi.me";
 const sameAs = [
   CONTACT_LINKS.github,
   CONTACT_LINKS.linkedin,
+  "https://arabobd.com",
   "https://volttech.online",
   "https://L3eeb.rmz.gg",
 ].filter((url) => url.startsWith("https://"));

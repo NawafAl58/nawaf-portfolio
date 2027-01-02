@@ -521,7 +521,12 @@ export default function Home() {
                       {project.status}
                     </span>
                   </div>
-                  <p className="line-clamp-2 text-sm leading-6 text-zinc-400">{project.description}</p>
+                  <p className="text-sm leading-6 text-zinc-400">{project.description}</p>
+                  {project.url ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-cyan-300 hover:text-cyan-200">
+                      {project.url.replace("https://", "").replace(/\/$/, "")} ↗
+                    </a>
+                  ) : null}
                   <div className="mt-auto flex flex-wrap gap-2 pt-5">
                     {project.stack.map((tech) => (
                       <span key={tech} className="rounded-md bg-zinc-900 px-2 py-1 text-[11px] text-zinc-500">
